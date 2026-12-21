@@ -1,0 +1,17 @@
+<resources>
+    <string name="dictation_label">TV Agent 本机听写</string>
+    <string name="key_service_label">TV Agent 语音键</string>
+    <string name="key_service_description">按遥控器语音键发起任务。录音在电视本机转写。电视只向你选定的模型提供商发送脱敏后的任务文字、相关应用名和目标控件摘要，按界面状态点击、返回、滚动或输入文字。遇密码框会停止，不截屏。执行中长按返回键取消。</string>
+    <string name="task_launch">TV Agent　·　正在打开　 长按返回取消</string>
+    <string name="task_loading">正在等待加载　 轻按返回关闭弹窗，长按取消任务</string>
+    <string name="task_step">TV Agent　·　第 %1$d 步　 长按返回取消</string>
+    <string name="task_assist">请轻按返回关闭弹窗，长按取消任务</string>
+    <string name="task_resume">正在重新检查页面　 长按返回取消</string>
+    <string name="key_needed">请先输入 API Key，或用手机扫码推送。</string>
+    <string name="key_invalid">密钥格式不匹配，请检查提供商和 API Key。</string>
+    <string name="active_profile">当前使用　%1$s　·　%2$s</string>
+    <string name="pair_error">无法生成二维码\n请检查电视的局域网连接</string>
+    <string name="pair_countdown">手机与电视连接同一局域网\n%1$d 秒后过期</string>
+    <string name="pair_hint">手机与电视连接同一网络\n扫码填写并推送到电视</string>
+    <string name="provider_notice">密钥在电视上加密保存。执行复杂指令时，模型服务会收到脱敏后的任务文字。</string>
+</resources>

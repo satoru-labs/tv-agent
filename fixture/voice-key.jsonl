@@ -1,0 +1,10 @@
+{"id":1,"command":"register","name":"SONY TV VRC 001","vid":20,"pid":30,"bus":"usb","configuration":[{"type":100,"data":[1]},{"type":101,"data":[217,158,103,108,105,106,28]}]}
+{"id":1,"command":"delay","duration":650}
+{"id":1,"command":"inject","events":[1,217,1,0,0,0]}
+{"id":1,"command":"delay","duration":1950}
+{"id":1,"command":"inject","events":[1,217,0,0,0,0]}
+{"id":1,"command":"delay","duration":3800}
+{"id":1,"command":"inject","events":[1,217,1,0,0,0]}
+{"id":1,"command":"delay","duration":100}
+{"id":1,"command":"inject","events":[1,217,0,0,0,0]}
+{"id":1,"command":"delay","duration":850}

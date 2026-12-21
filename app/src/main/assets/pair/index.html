@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>TV Agent · 模型设置</title>
+<style>
+:root {
+  --ink:#fff;
+  --secondary:#ccc;
+  --night:#000;
+  --well:#161616;
+  --line:#858585;
+  font:100%/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:var(--night);
+  accent-color:var(--ink);
+  -webkit-tap-highlight-color:rgb(255 255 255 / .15);
+  -webkit-text-size-adjust:100%;
+}
+* { box-sizing:border-box; min-width:0 }
+::selection { background:var(--ink); color:var(--night) }
+[hidden] { display:none!important }
+body {
+  margin:auto;
+  max-width:33rem;
+  padding:max(env(safe-area-inset-top),clamp(1.2rem,4vh,2.4rem))
+    max(env(safe-area-inset-right),clamp(1rem,5.6vw,2rem))
+    max(env(safe-area-inset-bottom),1.5rem)
+    max(env(safe-area-inset-left),clamp(1rem,5.6vw,2rem));
+  overflow-wrap:anywhere;
+}
+header { display:flex; align-items:center; gap:.62rem; font-weight:650; font-size:1.275rem; letter-spacing:-.03em }
+header svg { flex:none }
+h1 { font-size:clamp(1.9rem,7vw,2.35rem); line-height:1.25; margin:1.45rem 0 .45rem; letter-spacing:-.02em }
+p { margin:0; font-size:.94rem; color:var(--secondary) }
+form { margin-top:1.35rem }
+label { display:block; width:fit-content; font-size:.945rem; font-weight:590; margin:1rem 0 .38rem }
+label:first-child { margin-top:0 }
+input,textarea,button,select {
+  display:block; width:100%; min-height:max(44px,3rem);
+  padding:.66rem .88rem; font:inherit; line-height:1.45; border-radius:.78rem;
+  border:1px solid var(--line); background:var(--well); color:var(--ink);
+  scroll-margin-block:15vh;
+}
+input,textarea { appearance:none; caret-color:var(--ink) }
+input:-webkit-autofill { -webkit-text-fill-color:var(--ink); box-shadow:0 0 0 1000px var(--well) inset }
+textarea { resize:vertical; overflow-wrap:anywhere; min-height:4.45rem }
+input::placeholder,textarea::placeholder { color:#bdbdbd; opacity:1 }
+label,button,select { cursor:pointer }
+button,select { font-weight:590; text-align:center; touch-action:manipulation }
+button:disabled,select:disabled { cursor:not-allowed; opacity:1; background:#101010; color:#aaa; border-color:#666 }
+:focus-visible { outline:3px solid var(--ink); outline-offset:3px }
+input:focus,textarea:focus { border-color:var(--ink) }
+.row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.68rem }
+.row button,.row select { font-size:1rem; background:#292929 }
+.row select { width:7rem; padding-inline:.48rem; font-weight:520; text-align:left }
+.guide,#status,footer { color:var(--secondary); font-size:.855rem }
+.guide { margin-top:.4rem }
+#status { margin:.78rem 0 0; color:var(--ink); min-height:1.5em }
+#error,#status[data-failed] { color:var(--ink); font-weight:650 }
+#error:not(:empty) { font-size:.93rem; margin-top:.4rem }
+#full { margin-top:.6rem; padding:.7rem .85rem; background:var(--well); border-radius:.625rem; font:1rem/1.45 ui-monospace,monospace; user-select:all }
+.actions { display:grid; grid-template-columns:2fr 3fr; gap:.7rem; margin-top:1.15rem }
+.actions button { min-height:3.25rem; font-weight:650 }
+#send:enabled { color:var(--night); background:var(--ink); border-color:var(--ink) }
+@media (hover:hover) {
+  button:enabled:hover,select:enabled:hover { background:#404040; border-color:var(--ink) }
+  #send:enabled:hover { background:#e6e6e6 }
+  label:hover { text-decoration:underline; text-underline-offset:.2em }
+}
+button:enabled:active,select:enabled:active,#send:enabled:active { background:var(--secondary); color:var(--night) }
+footer { display:flex; gap:.62rem; margin-top:1.5rem; padding-top:1.1rem; border-top:1px solid #404040; line-height:1.65 }
+footer svg { flex:none; margin-top:.12rem }
+#sent { margin:clamp(2rem,10vh,6rem) auto; max-width:30rem; text-align:center }
+#sent h1 { margin-bottom:1rem }
+#name { margin-block:1.5rem .4rem; font-weight:550 }
+#code { font-size:clamp(1.95rem,10vw,3.45rem); letter-spacing:.12em; line-height:1.55; font-variant-numeric:tabular-nums;
+  font-weight:660; color:var(--ink); margin:0 auto 1rem; user-select:all }
+@media (max-width:22rem) {
+  .row { grid-template-columns:minmax(0,1fr) auto; gap:.5rem }
+  .row select { width:6.65rem; padding-inline:.28rem }
+  .actions { grid-template-columns:1fr 1.25fr; gap:.5rem }
+  .actions button { padding-inline:.4rem }
+}
+@media (max-width:19rem) {
+  .row,.actions { grid-template-columns:1fr }
+  .row select { width:100% }
+}
+@media (min-width:51rem) {
+  body { max-width:65rem; padding:clamp(2rem,7vh,5.5rem) 3rem }
+  #edit { display:grid; grid-template-columns:minmax(14rem,2fr) minmax(23rem,3fr);
+    column-gap:clamp(2rem,6vw,5.5rem); margin-top:3.25rem }
+  h1 { margin:0 0 1rem; font-size:2.5rem }
+  .intro p { max-width:17em; font-size:1.06rem; line-height:1.8 }
+  form { margin:0 }
+  footer { margin-top:2.5rem }
+}
+</style>
+</head>
+<body>
+<header>
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2.8 10.5V13.5M7.4 6V18M12 2V22M16.6 7V17M21.2 9.8V14.2"/></svg>
+TV Agent
+</header>
+<main>
+<section id="edit" aria-labelledby="title">
+<div class="intro">
+<h1 id="title">模型设置</h1>
+<p>用手机填写，推送后在电视上确认。</p>
+</div>
+<form autocomplete="off">
+<label for="provider">提供商</label>
+<input id="provider" required maxlength="40" placeholder="输入提供商名称" autocomplete="off">
+<label for="endpoint">API 地址</label>
+<textarea id="endpoint" inputmode="url" rows="2" required maxlength="512" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="https://api.example.com/v1" aria-describedby="endpointHelp"></textarea>
+<p id="endpointHelp" class="guide">支持兼容 Chat Completions 的 HTTPS 接口</p>
+<label for="key">API Key</label>
+<div class="row">
+<input id="key" type="password" required maxlength="512" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="在此粘贴 API Key">
+<button id="reveal" type="button" aria-controls="full" aria-expanded="false" disabled>显示</button>
+</div>
+<div id="full" hidden></div>
+<label for="model">模型名称</label>
+<div class="row">
+<input id="model" required maxlength="160" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="手动输入模型 ID" aria-describedby="status">
+<select id="models" aria-label="选择模型" disabled><option value="">选择模型</option></select>
+</div>
+<div id="status" role="status">填写地址和密钥后自动获取模型</div>
+<div id="error" role="alert"></div>
+<div class="actions">
+<button id="test" type="button" disabled>测试连接</button>
+<button id="send" type="submit" disabled>推送到电视</button>
+</div>
+</form>
+</section>
+<section id="sent" hidden aria-labelledby="sentTitle">
+<h1 id="sentTitle" tabindex="-1">请在电视上确认</h1>
+<p>核对提供商、接口和下方六位确认码。</p>
+<div id="name"></div>
+<div id="code"></div>
+<p>一致时，选择电视上的「保存并启用」。</p>
+</section>
+</main>
+<footer>
+<svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="7" width="12" height="10" rx="3"/><path d="M5 7V4a3 3 0 016 0v3m-3 4v2"/></svg>
+仅在可信的家庭网络使用。手机与电视之间加密传输密钥，请勿转发二维码。
+</footer>
+<noscript>请使用支持 JavaScript 的手机浏览器重新扫码。</noscript>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

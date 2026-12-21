@@ -1,0 +1,42 @@
+{
+  "name": "Qwen3-ASR 0.6B INT8",
+  "adapter": "qwen3-asr",
+  "paddingMs": 160,
+  "preload": false,
+  "license": "Apache-2.0",
+  "source": "https://huggingface.co/thieunv-asilla/sherpa-onnx-qwen3-asr-0.6B-int8/resolve/c12e7b0fc05e38e3949eacf3be13337c4df653b5/",
+  "files": {
+    "README.md": {
+      "path": "README.md",
+      "sha256": "d1f260a5acb7dfc150de59daea208e8b4f7c984ebf3567821a1b07ff99702884"
+    },
+    "conv_frontend.onnx": {
+      "path": "conv_frontend.onnx",
+      "sha256": "d22dc4423e0940e49884e903d2ea2f7e5567c14fc1aed97e4e26d6b8f208ef9e"
+    },
+    "decoder.onnx": {
+      "path": "decoder.int8.onnx",
+      "sha256": "4f6885be5959ae26af3089d38ee7972c5fafbeeb1cf8d5e76eab6d8b61ca5771"
+    },
+    "encoder.onnx": {
+      "path": "encoder.int8.onnx",
+      "sha256": "60748d3e6744a57c9c91e1b17424a6c2990567e8adceb0783940c03ed98fa9d9"
+    },
+    "tokenizer/merges.txt": {
+      "path": "tokenizer/merges.txt",
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    "tokenizer/tokenizer_config.json": {
+      "path": "tokenizer/tokenizer_config.json",
+      "sha256": "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c"
+    },
+    "tokenizer/vocab.json": {
+      "path": "tokenizer/vocab.json",
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "LICENSE": {
+      "path": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  }
+}

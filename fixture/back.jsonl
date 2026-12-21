@@ -1,0 +1,6 @@
+{"id":1,"command":"register","name":"Lab Remote","vid":20,"pid":30,"bus":"usb","configuration":[{"type":100,"data":[1]},{"type":101,"data":[158,103,108,105,106,28]}]}
+{"id":1,"command":"delay","duration":170}
+{"id":1,"command":"inject","events":[1,158,1,0,0,0]}
+{"id":1,"command":"delay","duration":80}
+{"id":1,"command":"inject","events":[1,158,0,0,0,0]}
+{"id":1,"command":"delay","duration":50}

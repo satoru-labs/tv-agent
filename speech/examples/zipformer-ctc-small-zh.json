@@ -1,0 +1,26 @@
+{
+  "name": "Zipformer CTC Small Zh INT8",
+  "adapter": "zipformer-ctc",
+  "paddingMs": 320,
+  "preload": true,
+  "license": "Apache-2.0",
+  "source": "https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-ctc-small-zh-int8-2025-07-16/resolve/220fccc064f49a904d0db9500e4d7e50a9da2490/",
+  "files": {
+    "model.onnx": {
+      "path": "model.int8.onnx",
+      "sha256": "32e5f17cc9a77d480f8d94bda97b7cc7a40965b6651b35385813f561a74129c8"
+    },
+    "tokens.txt": {
+      "path": "tokens.txt",
+      "sha256": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd"
+    },
+    "README.md": {
+      "path": "README.md",
+      "sha256": "113cc30c2dc2a4cd85db7f2a2a10bd3c353b19378cfc440c75ac7f1d2195299e"
+    },
+    "LICENSE": {
+      "path": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  }
+}
