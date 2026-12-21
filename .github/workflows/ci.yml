@@ -17,6 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
+      fail-fast: false
       matrix:
         asr: [zipformer-ctc-small-zh, dolphin-small, qwen3-asr-0.6b]
     env:
@@ -34,6 +35,8 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - name: Install Android SDK packages
-        run: sdkmanager "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0"
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0"
       - name: Build, test and inspect the unsigned APK
         run: ./scripts/check.sh
