@@ -1,10 +1,10 @@
 # 贡献指南
 
-欢迎改进语音识别、设备适配、无障碍操作、界面和文档。提交前请阅读[架构说明](docs/architecture.md)、[兼容性](docs/compatibility.md)与[安全反馈流程](SECURITY.md)。
+欢迎改进语音识别、设备适配、无障碍操作、界面和文档。提交前请阅读[架构说明](docs/architecture.md)、[界面设计](DESIGN.md)、[兼容性](docs/compatibility.md)与[安全反馈流程](SECURITY.md)。
 
 ## 准备与验证
 
-1. 按[首页](README.md)准备 Android 工具链、Python 3.9+ 并选择[语音配置](docs/speech.md)。完整检查还需要 Node.js 24+ 和 npm。
+1. 按[构建指南](docs/testing.md#无设备检查)准备工具链并选择[语音配置](docs/speech.md)。
 2. 尽量让一次改动解决一个可描述的问题。修复缺陷时增加能复现旧行为的测试，写明预期结果。
 3. 执行 `./scripts/check.sh`，命令从项目根目录运行，不使用真实密钥或电视。涉及音频、遥控器、弹窗、配对或 UI 的修改还要按[验证指南](docs/testing.md)运行相关测试。
 4. 提交前检查 `git status --short` 和 `git diff --cached --check`。说明改动原因、运行过的命令、已验证的设备及未覆盖场景。

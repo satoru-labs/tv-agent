@@ -21,6 +21,12 @@ export TV_ASR_PROFILE=speech/examples/zipformer-ctc-small-zh.json
 python3 scripts/release.py
 ```
 
+## 安装调试包
+
+`./scripts/verify.sh` 运行单测、Lint 并生成 `app/build/outputs/apk/debug/app-debug.apk`。调试包与公开发布包签名不同，无法互相覆盖。切换前请查看[迁移与恢复说明](compatibility.md#排障与恢复)。
+
+如需在 KD-55X80L 上调试，启用 ADB 调试并只授权自己的电脑。用 `adb devices -l` 核对设备号，再运行 `./scripts/verify.sh '电视设备号'`。脚本会检查机型、安装调试包、授予录音权限并打开应用。测试后可关闭调试。
+
 ## 模拟器回归
 
 使用一次性、无个人数据的 ARM64 模拟器。推荐 `sdk_` 型号、1920 × 1080 横屏、320 dpi，关闭系统动画。镜像需支持 `uinput`、`run-as` 和 `toybox`。不要连接真实电视执行这些测试。初始化会安装测试应用、启用 Lab 无障碍服务并授予录音权限。听写测试临时更改系统默认识别服务，结束后恢复。用完请删除专用 AVD。
