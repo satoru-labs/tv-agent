@@ -1,7 +1,8 @@
 # 变更记录
 
-## 0.9.6-beta.4 · 未发布
+## [0.9.6-beta.4 · 首个公开测试版](https://github.com/satoru-labs/tv-agent/releases/tag/v0.9.6-beta.4)
 
+- 提供使用专用发布证书签名的 APK，内置 Zipformer CTC Small 中文离线版。附 APK 校验和与证书指纹。
 - 增加非流式 Zipformer CTC 适配器和中文 Small INT8 构建示例，保留 Dolphin、Qwen 与外部配置。源码不含权重，构建不选择默认模型。
 - 支持「查询电视的局域网地址」等纯中文本机查询。示例开启后台预热，空闲后仍释放识别器。
 - 分开验证纯中文和中英混合口令。增加独立包名的 BRAVIA 真机合成语音检查，CI 增加第三个构建配置。

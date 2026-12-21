@@ -24,7 +24,7 @@ Android TV 12，32 位 `armeabi-v7a`。通过独立安装的 Debug 测试包运�
 - 三套示例均通过本地 `./scripts/check.sh`，包括 99 项 JVM 测试、5 项 Python 测试、手机模块比对、APK 构建和未签名包审查。Lint 报告 0 个错误、2 个既有警告，分别涉及目标 API 36 和 ChromeOS x86_64。临时签名、验签、校验和、重复输出和错误别名检查通过。
 - Zipformer 权重和词表共 62,680,226 字节。未签名 Release 为 116,021,022 字节，SHA-256 为 `50aea60848c84a729e6563a4b0bbc195f5dfa33a7f1f418f9324d271640e6098`。另一个工作目录使用外部配置离线重建，文件逐字节一致。测试了三种模型之间的切换，没有配置时会阻止构建，错误配置审查会拒绝 APK，包括文件名相同的两种 CTC。
 - Android API 37 ARM64 模拟器通过 Zipformer 中文组、界面、虚拟语音键、测试应用点播、开屏中断、返回键、听写正常回填、取消、提前停止、权限拒绝和离线启动。听写服务已恢复。Dolphin 和 Qwen 分别通过原有中英混合口令组。Chrome 手机配对两轮通过，模型接口使用模拟响应。
-- 以上是本地测试结果。未执行 GitHub 托管工作流、正式签名或发布。
+- 以上为本地构建和回归记录。[GitHub Actions](https://github.com/satoru-labs/tv-agent/actions/workflows/ci.yml) 另行检查三套构建配置。公开测试版的签名和文件摘要见 [GitHub Release](https://github.com/satoru-labs/tv-agent/releases/tag/v0.9.6-beta.4)。
 
 ## 0.9.6-beta.3 · 构建时选择 ASR
 

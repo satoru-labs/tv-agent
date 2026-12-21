@@ -1,6 +1,16 @@
 # 本地构建、签名与校验
 
-本流程只生成本地文件。没有配置自动发布、标签推送、应用商店上传或 GitHub Release。
+本流程只生成本地文件。维护者单独发布 [GitHub Release](https://github.com/satoru-labs/tv-agent/releases)。构建脚本和 CI 不会自动签名、推送标签或上传附件。
+
+## 公开测试版的签名
+
+从 [v0.9.6-beta.4](https://github.com/satoru-labs/tv-agent/releases/tag/v0.9.6-beta.4) 开始，官方 APK 使用独立发布证书。用文末的 `apksigner` 命令检查 `Signer #1 certificate SHA-256 digest`，应为以下指纹。
+
+```text
+e3b471bfa3a665c163351b170d2a9f2381a05d5d4dee01daa92310720bec8e76
+```
+
+`SHA256SUMS` 记录每个 APK 的文件摘要。发布证书指纹用于识别签名者，文件摘要随版本变化。自行构建的调试包或使用其他证书签名的包无法直接覆盖官方版本。
 
 ## 发布前检查
 
